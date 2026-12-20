@@ -1,0 +1,26 @@
+[Unit]
+Description=CivicPulse Bengaluru (CivicHelp) Supervised Telegram Worker
+After=network-online.target postgresql.service civicpulse-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=civicpulse
+Group=civicpulse
+WorkingDirectory=/opt/civicpulse/backend
+EnvironmentFile=/etc/civicpulse/civicpulse.env
+Environment=FREE_ONLY=true
+ExecStart=/opt/civicpulse/.venv/bin/python -m workers.telegram_worker_main
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/civicpulse/backend/uploads /tmp
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,416 @@
+.staff {
+  --glass: color-mix(in srgb, var(--surface) 83%, transparent);
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      color-mix(in srgb, var(--lime) 10%, transparent),
+      transparent 52%
+    ),
+    var(--paper);
+}
+.staff [hidden] {
+  display: none !important;
+}
+.staff .civic-sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+}
+.staff .civic-sidebar-heading {
+  margin: 0 4px 10px;
+  min-height: 40px;
+}
+.staff .civic-mark {
+  width: 34px;
+  height: 34px;
+}
+.staff .civic-wordmark {
+  font: 800 18px var(--font-display);
+}
+.staff .civic-sidebar nav strong {
+  margin: 24px 12px 6px;
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  color: var(--on-forest-muted);
+  text-transform: uppercase;
+}
+.staff-health {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 18px 12px 8px;
+  color: var(--on-forest-muted);
+  font-size: 13px;
+}
+.staff-health svg {
+  flex: none;
+}
+.staff .civic-page-header,
+#staffProfile > div,
+.officer-stats,
+.officer-section {
+  background: var(--surface);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+.staff .civic-page-header {
+  min-height: 60px;
+  padding-block: 10px;
+  gap: 12px;
+}
+.staff .civic-header-actions,
+.staff-crumbs,
+#staffProfile summary,
+#officerLogout,
+#refreshGrievances,
+.officer-stat span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.staff-crumbs {
+  flex: 1;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.staff-crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+.staff-crumbs a:hover {
+  text-decoration: underline;
+}
+.staff-crumbs h1 {
+  color: var(--ink);
+  margin: 0;
+  font: 700 15px/1.3 var(--font-display);
+}
+#railToggle,
+.staff .theme-toggle,
+#staffProfile summary,
+#officerLogout,
+#refreshGrievances {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  height: 36px;
+  font: 600 14px var(--font-body);
+}
+#railToggle,
+.staff .theme-toggle {
+  width: 36px;
+  padding: 0;
+  place-items: center;
+  display: grid;
+}
+#railToggle:hover,
+.staff .theme-toggle:hover,
+#staffProfile summary:hover,
+#officerLogout:hover,
+#refreshGrievances:hover {
+  background: var(--surface-2);
+}
+#staffProfile {
+  position: relative;
+}
+#staffProfile summary {
+  list-style: none;
+  padding: 2px 4px;
+  gap: 4px;
+}
+#staffProfile summary::-webkit-details-marker {
+  display: none;
+}
+#staffProfile[open] summary svg {
+  transform: rotate(180deg);
+}
+#officerInitial {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--on-lime);
+}
+#staffProfile > div {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(260px, 80vw);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  overflow-wrap: anywhere;
+}
+#officerDepartment {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+#officerLogout {
+  margin-top: 8px;
+  width: 100%;
+  color: var(--danger);
+}
+#logoutError {
+  font-size: 13px;
+  color: var(--danger);
+}
+.staff > main {
+  padding-top: var(--space-lg);
+}
+.officer-stats,
+.officer-section {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.officer-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 20px;
+}
+.officer-stat {
+  padding: 20px 24px;
+}
+.officer-stat + .officer-stat {
+  border-left: 1px solid var(--line);
+}
+.officer-stat span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.officer-stat strong {
+  display: block;
+  font: 750 32px/1.2 var(--font-display);
+  margin-top: 8px;
+}
+.officer-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  gap: 8px;
+}
+.officer-section-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+#refreshGrievances {
+  border: 1px solid var(--line);
+  padding: 0 12px;
+}
+.officer-filters {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 20px 18px;
+  gap: 8px;
+}
+.officer-filters :is(input, select) {
+  flex: 1 1 125px;
+  min-width: 0;
+  border-radius: var(--radius-input);
+  font: inherit;
+  font-size: 14px;
+}
+.officer-filters input {
+  flex: 2 1 186px;
+}
+.officer-table th {
+  text-transform: none;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.officer-table :is(td, th):first-child {
+  padding-left: 20px;
+}
+.officer-table :is(td, th):last-child {
+  padding-right: 20px;
+}
+.officer-table td {
+  overflow-wrap: anywhere;
+}
+.officer-table td:not(:first-child) {
+  min-width: 100px;
+}
+.officer-table :is(.view-details-btn, .officer-status) {
+  white-space: nowrap;
+}
+.staff .officer-filters input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.staff .view-details-btn,
+.staff .intake-source {
+  color: var(--success);
+}
+.staff .civic-sidebar:not(.is-open) {
+  transition: none;
+}
+.staff .civic-sidebar nav a:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.staff #staffView:focus {
+  outline: none;
+}
+.staff .officer-table-wrap {
+  container-type: inline-size;
+}
+.staff #officerDashboardMessage:empty {
+  display: none;
+}
+.staff .officer-table td:first-child {
+  min-width: 180px;
+}
+.staff .officer-table td:nth-child(3) {
+  min-width: 126px;
+}
+.staff .officer-table td:nth-child(4) {
+  min-width: 84px;
+}
+#officerDashboardMessage {
+  padding: 12px 20px;
+  text-align: left;
+  font-size: 13px;
+  margin: 0;
+}
+@media (min-width: 901px) {
+  .staff.compact {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .compact .civic-sidebar-heading,
+  .compact .civic-sidebar nav a,
+  .compact .staff-health {
+    justify-content: center;
+  }
+  .compact .civic-sidebar :is(.civic-wordmark span, nav a span, nav strong) {
+    display: none;
+  }
+  .compact .civic-sidebar nav a:nth-of-type(2) {
+    margin-bottom: 20px;
+  }
+  .compact .staff-health {
+    flex-direction: column;
+    position: relative;
+  }
+  .compact #telegramHealth {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 900px) {
+  #railToggle {
+    display: none;
+  }
+  .staff:has(.civic-sidebar.is-open) {
+    overflow: hidden;
+  }
+  .staff .civic-backdrop {
+    backdrop-filter: blur(4px);
+  }
+}
+@media (max-width: 1100px) {
+  .officer-stat {
+    padding: 16px;
+  }
+  .officer-stat span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 680px) {
+  .staff-crumbs :is(a, span) {
+    display: none;
+  }
+  .staff .civic-page-header {
+    gap: 8px;
+  }
+  .officer-stats {
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 14px;
+  }
+  .officer-stat:nth-child(3) {
+    border-left: 0;
+  }
+  .officer-stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .officer-stat strong {
+    font-size: 26px;
+  }
+  .officer-stat {
+    padding: 12px;
+  }
+  .officer-stat span {
+    gap: 5px;
+  }
+  .officer-section-heading {
+    padding: 12px;
+  }
+  .officer-section-heading h2 {
+    font-size: 18px;
+  }
+  .officer-filters {
+    padding: 0 12px 12px;
+  }
+  .officer-filters input {
+    flex-basis: 100%;
+  }
+  .officer-filters select {
+    flex-basis: 42%;
+  }
+}
+@container (max-width: 825px) {
+  .officer-table,
+  .officer-table tbody {
+    display: block;
+    min-width: 0;
+  }
+  .officer-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .officer-table tr {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .staff .officer-table tr td:nth-child(n) {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .officer-table td:first-child,
+  .officer-table td:nth-child(3) {
+    width: 100%;
+  }
+  .officer-table td:nth-child(4)::before {
+    content: "Priority · ";
+    color: var(--muted);
+  }
+  .officer-table td:last-child:not(:first-child) {
+    margin-left: auto;
+  }
+}

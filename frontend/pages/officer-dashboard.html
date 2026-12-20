@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Officer Dashboard | CivicPulse AI</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261216g" />
+
+    <meta name="theme-color" content="#0b3028" />
+    <link rel="icon" href="../css/brand/civicpulse-logo.svg" type="image/svg+xml" />
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../css/staff.css?v=20261216g" />
+    <link rel="stylesheet" href="../css/command-centre.css?v=20261216g" />
+    <link rel="stylesheet" href="../css/municipal.css?v=20261216g" />
+    <link rel="stylesheet" href="../css/grievance-workspace.css?v=20261216g" />
+  </head>
+
+  <body class="professional-dashboard civic-workspace staff">
+    <a class="civic-skip" href="#main-content">Skip to content</a>
+    <aside class="civic-sidebar" id="civic-sidebar">
+      <div class="civic-sidebar-heading">
+        <a class="civic-wordmark" aria-label="CivicPulse AI overview" href="#officerOverview"
+          ><img
+            class="civic-mark"
+            src="../css/brand/civicpulse-logo-light.svg"
+            width="44"
+            height="44"
+            alt=""
+          /><span>CivicPulse AI</span></a
+        ><button type="button" data-menu-close aria-label="Close navigation">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        </button>
+      </div>
+      <nav aria-label="Portal navigation">
+        <strong>Workspace</strong>
+        <a href="#officerOverview" title="Overview" aria-label="Overview"
+          ><svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+          ><span>Overview</span></a
+        >
+        <a href="#analytics" data-admin hidden aria-label="Analytics" title="Analytics"
+          ><svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9" /></svg
+          ><span>Analytics</span></a
+        ><a href="#officerQueue" title="Grievances" aria-label="Grievances"
+          ><svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 4h18v16H3zM3 13h5l2 3h4l2-3h5" /></svg
+          ><span>Grievances</span></a
+        >
+        <strong>Queues</strong>
+        <a href="#triage" title="Unassigned triage" aria-label="Unassigned triage" hidden
+          ><svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a9 9 0 1 0 9 9M12 8v5m0 3v.1M17 3h4v4" /></svg
+          ><span>Unassigned triage</span></a
+        >
+        <a href="#inProgress" title="In progress" aria-label="In progress"
+          ><svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a9 9 0 1 0 9 9M12 3v9h9M16 4l1 .6m2.4 2.4.6 1" /></svg
+          ><span>In progress</span></a
+        >
+        <a href="#verification" title="Pending verification" aria-label="Pending verification"
+          ><svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6" /></svg
+          ><span>Pending verification</span></a
+        >
+        <strong data-municipal hidden>Field operations</strong
+        ><a href="#workOrders" data-municipal hidden title="Work orders" aria-label="Work orders"
+          ><svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 4h14v17H5zM9 4V2h6v2M8 12l2 2 5-5" /></svg
+          ><span>Work orders</span></a
+        ><a
+          href="#fieldWorkers"
+          data-municipal
+          hidden
+          title="Field workers"
+          aria-label="Field workers"
+          ><svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 14a9 9 0 0 1 18 0M2 14h20v4H2zM10 8V3h4v5M6 21h12" /></svg
+          ><span>Field workers</span></a
+        ><strong data-admin hidden>Administration</strong
+        ><a href="#users" data-admin hidden aria-label="Users" title="Users"
+          ><svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path
+              d="M15 21v-2a6 6 0 0 0-12 0v2M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M17 4a4 4 0 0 1 0 7m1 3q4 1 4 7"
+            /></svg
+          ><span>Users</span></a
+        ><a href="#departments" data-admin hidden aria-label="Departments" title="Departments"
+          ><svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path d="M2 9l10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20" /></svg
+          ><span>Departments</span></a
+        ><a href="#workers" data-admin hidden aria-label="Workers" title="Workers"
+          ><svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path d="M3 14a9 9 0 0 1 18 0M2 14h20v4H2zM10 8V3h4v5M6 21h12" /></svg
+          ><span>Workers</span></a
+        ><a href="#audit" data-admin hidden aria-label="Audit logs" title="Audit logs"
+          ><svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path d="M5 3h14v18H5zM9 8h6m-6 4h3m-3 4h6" /></svg
+          ><span>Audit logs</span></a
+        ><a href="#settings" data-admin hidden aria-label="Settings" title="Settings"
+          ><svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z" /></svg
+          ><span>Settings</span></a
+        >
+      </nav>
+      <div class="staff-health">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2 12h5l3-8 4 16 3-8h5" /></svg
+        ><span id="telegramHealth">Checking Telegram health…</span>
+      </div>
+    </aside>
+    <button
+      class="civic-backdrop"
+      type="button"
+      data-menu-backdrop
+      aria-label="Close navigation"
+      tabindex="-1"
+      hidden
+    ></button>
+
+    <header class="civic-page-header">
+      <button
+        class="civic-menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-controls="civic-sidebar"
+        aria-expanded="false"
+        aria-label="Open navigation"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <button
+        id="railToggle"
+        type="button"
+        aria-controls="civic-sidebar"
+        aria-expanded="true"
+        aria-label="Collapse sidebar"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 4h18v16H3zM9 4v16" />
+        </svg>
+      </button>
+      <nav class="staff-crumbs" aria-label="Breadcrumb">
+        <a href="#officerOverview" id="portalName">Staff Portal</a>
+        <span aria-hidden="true">/</span>
+        <h1 id="staffView" tabindex="-1">Overview</h1>
+      </nav>
+      <div class="civic-header-actions">
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-label="Use dark theme"
+          aria-pressed="false"
+        >
+          <span class="theme-moon"
+            ><svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20.9 13.35a9 9 0 0 1-10.25-10.25 9 9 0 1 0 10.25 10.25Z" /></svg></span
+          ><span class="theme-sun"
+            ><svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"
+              /></svg
+          ></span>
+        </button>
+        <details id="staffProfile">
+          <summary aria-label="Officer profile">
+            <span id="officerInitial">O</span
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+          </summary>
+          <div>
+            <strong id="officerName">Officer</strong>
+            <span id="officerDepartment">Loading department…</span>
+            <button id="officerLogout" type="button">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5" /></svg
+              >Logout
+            </button>
+            <span role="alert" id="logoutError"></span>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main id="main-content" class="officer-page">
+      <div id="cityHeading" hidden>
+        <h2>Bengaluru</h2>
+        <span>Citywide operations</span>
+      </div>
+      <section class="officer-stats" id="officerOverview" aria-label="Grievance summary">
+        <article class="officer-stat">
+          <span
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 4h18v16H3zM3 13h5l2 3h4l2-3h5" /></svg
+            >Total grievances</span
+          ><strong id="officerTotal">—</strong>
+        </article>
+        <article class="officer-stat">
+          <span
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a9 9 0 1 0 9 9M12 8v5m0 3v.1M17 3h4v4" /></svg
+            >Pending</span
+          ><strong id="officerPending">—</strong>
+        </article>
+        <article class="officer-stat">
+          <span
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a9 9 0 1 0 9 9M12 3v9h9M16 4l1 .6m2.4 2.4.6 1" /></svg
+            >Active work</span
+          ><strong id="officerInProgress">—</strong>
+        </article>
+        <article class="officer-stat">
+          <span
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6" /></svg
+            >Resolved</span
+          ><strong id="officerResolved">—</strong>
+        </article>
+      </section>
+      <div id="cityContent" hidden></div>
+      <div id="municipalBoard" hidden></div>
+      <div id="caseWorkspace">
+        <section class="officer-section" id="officerQueue">
+          <div class="officer-section-heading">
+            <h2 id="queueTitle">Grievances</h2>
+            <button id="refreshGrievances" type="button">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 4v6h-6M3 20v-6h6M4 9a9 9 0 0 1 17 1M3 14a9 9 0 0 0 17 1" /></svg
+              >Refresh
+            </button>
+          </div>
+          <div id="municipalFilters" hidden>
+            <label
+              >Service deadline
+              <select id="slaFilter">
+                <option value="">All deadlines</option>
+                <option value="overdue">Overdue</option>
+                <option value="soon">Due within 24 hours</option>
+                <option value="paused">Paused</option>
+                <option value="none">No deadline</option>
+              </select></label
+            >
+            <button type="button" id="resetMunicipalFilters">Clear filters</button>
+          </div>
+          <div class="officer-filters">
+            <input
+              id="grievanceSearch"
+              type="search"
+              aria-label="Search complaints by title, citizen, or location"
+              placeholder="Search grievances…"
+            />
+
+            <details id="advancedCaseFilters">
+              <summary>More filters</summary>
+              <div>
+                <label
+                  >Category<select id="caseCategory">
+                    <option value="">All categories</option>
+                  </select></label
+                >
+                <label
+                  >Ward<select id="caseWard">
+                    <option value="">All wards</option>
+                  </select></label
+                >
+                <label
+                  >Evidence<select id="caseEvidence">
+                    <option value="">Any evidence</option>
+                    <option value="image">Photograph</option>
+                    <option value="transcript">Voice transcript</option>
+                    <option value="gps">GPS pin</option>
+                    <option value="video">Video</option>
+                  </select></label
+                >
+                <button id="clearAdvancedCases" type="button">Clear advanced filters</button>
+              </div>
+            </details>
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Triaged">Triaged</option>
+              <option value="Assigned">Assigned</option>
+              <option value="Field Inspection">Field Inspection</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Pending Verification">Pending Verification</option>
+              <option value="Escalated">Escalated</option>
+              <option value="Reopened">Reopened</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+
+            <select id="priorityFilter" aria-label="Filter by priority">
+              <option value="">All priorities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+
+            <select id="routingFilter" hidden aria-label="Filter by routing">
+              <option value="">All routing</option>
+              <option value="unassigned_triage">Unassigned triage</option>
+            </select>
+
+            <select id="sourceFilter" aria-label="Filter by intake source">
+              <option value="">All sources</option>
+              <option value="whatsapp">WhatsApp (old records)</option>
+              <option value="telegram">Telegram</option>
+              <option value="web">Web</option>
+              <option value="field_pwa">Field PWA</option>
+            </select>
+          </div>
+
+          <div class="officer-table-wrap">
+            <table class="officer-table">
+              <thead>
+                <tr>
+                  <th>Complaint</th>
+                  <th>Category</th>
+                  <th>Location</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="officerGrievances">
+                <tr>
+                  <td colspan="6" class="officer-message">Loading grievances…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="cityPages" hidden></div>
+          <p id="officerDashboardMessage" class="officer-message" role="status"></p>
+        </section>
+        <div id="caseInspector"></div>
+      </div>
+    </main>
+
+    <script src="../js/app.js"></script>
+
+    <script src="../js/command-centre.js"></script>
+    <script src="../js/municipal.js"></script>
+    <script src="../js/officer-dashboard-page.js"></script>
+
+    <!-- =====================================
+     GRIEVANCE DETAILS MODAL
+====================================== -->
+
+    <div
+      id="grievanceDetailsModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="grievanceModalTitle"
+      class="civic-overlay"
+    >
+      <div class="civic-dialog">
+        <div class="civic-dialog-header">
+          <h2 id="grievanceModalTitle">Grievance Details</h2>
+
+          <button
+            type="button"
+            id="closeGrievanceModal"
+            aria-label="Close grievance details"
+            class="civic-dialog-close"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="case-update-banner" id="caseUpdateBanner" hidden>
+          <span role="status">This grievance changed while you had it open.</span>
+          <button id="refreshCaseDetails" type="button">Reload details</button>
+        </div>
+        <div id="grievanceDetailsContent">Loading grievance details...</div>
+      </div>
+    </div>
+
+    <script src="../js/officer-dashboard.js"></script>
+    <script src="../js/civic-assistant.js"></script>
+  </body>
+</html>

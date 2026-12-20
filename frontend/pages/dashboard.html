@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Citizen Dashboard | CivicPulse AI</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/style.css?v=20261216g"
+    >
+
+    <meta name="theme-color" content="#0b3028">
+    <link rel="icon" href="../css/brand/civicpulse-logo.svg" type="image/svg+xml">
+    <script src="../js/theme.js"></script>
+</head>
+
+
+<body class="professional-dashboard civic-workspace">
+    <a class="civic-skip" href="#main-content">Skip to content</a>
+    <aside class="civic-sidebar" id="civic-sidebar">
+        <div class="civic-sidebar-heading"><a class="civic-wordmark" href="dashboard.html"><img class="civic-mark" src="../css/brand/civicpulse-logo-light.svg" width="44" height="44" alt=""><span>CivicPulse AI</span></a><button type="button" data-menu-close aria-label="Close navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+        <nav aria-label="Portal navigation"><a href="dashboard.html" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10H3zM9 20v-6h6v6"/></svg><span>Overview</span></a>
+<a href="submit-grievance.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Report an issue</span></a>
+<a href="my-grievances.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4"/></svg><span>My grievances</span></a>
+<a href="track-grievance.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>Track a grievance</span></a>
+<a href="notifications.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16h12l-2-3V9a4 4 0 0 0-8 0v4zm4 4h4"/></svg><span>Notifications</span></a></nav>
+    </aside>
+    <button class="civic-backdrop" type="button" data-menu-backdrop aria-label="Close navigation" tabindex="-1" hidden></button>
+
+
+    <!-- =====================================================
+         TOP NAVIGATION
+    ====================================================== -->
+
+    <header class="civic-page-header">
+        <button class="civic-menu-toggle" type="button" data-menu-toggle aria-controls="civic-sidebar" aria-expanded="false" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+
+        <div class="professional-brand">
+
+            <img class="civic-mark" src="../css/brand/civicpulse-logo.svg" width="44" height="44" alt="">
+
+            <div class="brand-text">
+
+                <h1>
+                    CivicPulse AI
+                </h1>
+
+                <p>
+                    Public Grievance Management System
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="civic-header-actions">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false"><span class="theme-moon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35a9 9 0 0 1-10.25-10.25 9 9 0 1 0 10.25 10.25Z"/></svg></span><span class="theme-sun"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg></span></button>
+
+            <div class="citizen-profile">
+
+                <div class="citizen-avatar">
+                    <span id="citizenInitial">
+                        C
+                    </span>
+                </div>
+
+                <div class="citizen-info">
+
+                    <strong id="welcomeName">
+                        Citizen
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="logoutButton"
+                class="professional-logout"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main id="main-content" class="professional-dashboard-container">
+
+
+        <!-- =================================================
+             HERO SECTION
+        ================================================== -->
+
+        <section class="dashboard-hero">
+
+            <div class="hero-content">
+
+                
+
+                <h2>
+                    Your voice matters.
+                    <br>
+                    <span>We're here to listen.</span>
+                </h2>
+
+                <p>
+                    Submit public grievances, track their progress,
+                    and stay informed about every update in one place.
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <a
+                        href="submit-grievance.html"
+                        class="hero-primary-button btn-icon"
+                    >
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                        Submit a Grievance
+                    </a>
+
+
+                    <a
+                        href="my-grievances.html"
+                        class="hero-secondary-button"
+                    >
+                        View My Grievances
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual" aria-hidden="true"><img class="civic-mark" src="../css/brand/civicpulse-logo-light.svg" width="44" height="44" alt=""></div>
+        </section>
+
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================== -->
+
+        <section class="professional-stats">
+
+            <div class="professional-stat-card">
+
+                <div class="stat-card-icon stat-blue">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2m6 2V2M9 10h6m-6 4h6m-6 4h4"/></svg>
+                </div>
+
+                <div class="stat-card-content">
+
+                    <span>
+                        TOTAL GRIEVANCES
+                    </span>
+
+                    <strong id="totalGrievances">
+                        0
+                    </strong>
+
+                    <small>
+                        All submitted grievances
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="professional-stat-card">
+
+                <div class="stat-card-icon stat-orange">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </div>
+
+                <div class="stat-card-content">
+
+                    <span>
+                        PENDING
+                    </span>
+
+                    <strong id="pendingGrievances">
+                        0
+                    </strong>
+
+                    <small>
+                        Currently being processed
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="professional-stat-card">
+
+                <div class="stat-card-icon stat-green">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                </div>
+
+                <div class="stat-card-content">
+
+                    <span>
+                        RESOLVED
+                    </span>
+
+                    <strong id="resolvedGrievances">
+                        0
+                    </strong>
+
+                    <small>
+                        Successfully completed
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="professional-stat-card">
+
+                <div class="stat-card-icon stat-purple">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16h12l-2-3V9a4 4 0 0 0-8 0v4zm4 4h4"/></svg>
+                </div>
+
+                <div class="stat-card-content">
+
+                    <span>
+                        NOTIFICATIONS
+                    </span>
+
+                    <strong id="notifications">
+                        0
+                    </strong>
+
+                    <small>
+                        Updates and alerts
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             QUICK ACTIONS
+        ================================================== -->
+
+        <section class="professional-section">
+
+            <div class="professional-section-heading">
+
+                <div>
+
+                    <h2>
+                        Grievance services
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="professional-action-grid">
+
+
+                <!-- SUBMIT -->
+
+                <a
+                    href="submit-grievance.html"
+                    class="professional-action-card"
+                >
+
+                    <div class="action-card-top">
+
+                        <div class="professional-action-icon blue">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h7m-7 5h4m-4 5h6m3-2 6-6 2 2-6 6-3 1zm4-6 2 2"/></svg>
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Submit a Grievance
+                    </h3>
+
+                    <p>
+                        Report a public issue and help improve
+                        your community.
+                    </p>
+
+                    <span class="professional-action-link">
+                        Submit Now
+                    </span>
+
+                </a>
+
+
+
+                <!-- MY GRIEVANCES -->
+
+                <a
+                    href="my-grievances.html"
+                    class="professional-action-card"
+                >
+
+                    <div class="action-card-top">
+
+                        <div class="professional-action-icon purple">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM7 13h10m-10 4h7"/></svg>
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        My Grievances
+                    </h3>
+
+                    <p>
+                        View all your submitted grievances
+                        and their current status.
+                    </p>
+
+                    <span class="professional-action-link">
+                        View Grievances
+                    </span>
+
+                </a>
+
+
+
+                <!-- TRACK -->
+
+                <a
+                    href="track-grievance.html"
+                    class="professional-action-card"
+                >
+
+                    <div class="action-card-top">
+
+                        <div class="professional-action-icon green">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Track Status
+                    </h3>
+
+                    <p>
+                        Follow the progress of your grievance
+                        from submission to resolution.
+                    </p>
+
+                    <span class="professional-action-link">
+                        Track Now
+                    </span>
+
+                </a>
+
+
+
+                <!-- NOTIFICATIONS -->
+
+                <a
+                    href="notifications.html"
+                    class="professional-action-card"
+                >
+
+                    <div class="action-card-top">
+
+                        <div class="professional-action-icon orange">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16h12l-2-3V9a4 4 0 0 0-8 0v4zm4 4h4"/></svg>
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Notifications
+                    </h3>
+
+                    <p>
+                        Stay informed about updates and
+                        responses to your grievances.
+                    </p>
+
+                    <span class="professional-action-link">
+                        View Updates
+                    </span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RECENT GRIEVANCES
+        ================================================== -->
+
+        <section class="professional-section">
+
+            <div class="professional-section-header">
+
+                <div>
+
+                    <h2>
+                        Recent Grievances
+                    </h2>
+
+                </div>
+
+
+                <a
+                    href="my-grievances.html"
+                    class="professional-view-all"
+                >
+                    View All
+                    <span>→</span>
+                </a>
+
+            </div>
+
+
+
+            <div class="professional-recent-box">
+
+
+                <!-- LOADING -->
+
+                <div
+                    id="recentGrievancesLoading"
+                    class="professional-loading"
+                >
+
+                    <div class="loading-spinner"></div>
+
+                    <span>
+                        Loading your recent grievances...
+                    </span>
+
+                </div>
+
+
+
+                <!-- GRIEVANCES -->
+
+                <div
+                    id="recentGrievancesContainer"
+                    class="professional-recent-container"
+                >
+
+                    <!-- JavaScript will insert grievances here -->
+
+                </div>
+
+
+
+                <!-- EMPTY -->
+
+                <div
+                    id="recentNoGrievances"
+                    class="professional-empty-state"
+                    style="display: none;"
+                >
+
+                    <div class="empty-state-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l2 11v5H2v-5zm-2 11h6l2 2h4l2-2h6"/></svg>
+                    </div>
+
+                    <h3>
+                        No grievances yet
+                    </h3>
+
+                    <p>
+                        You haven't submitted any grievances.
+                        Your submitted complaints will appear here.
+                    </p>
+
+                    <a
+                        href="submit-grievance.html"
+                        class="professional-empty-button"
+                    >
+                        Submit Your First Grievance
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             INFORMATION BANNER
+        ================================================== -->
+
+        <section class="professional-info-banner">
+
+            <div class="info-banner-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4m-2-19a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10Z"/></svg>
+            </div>
+
+            <div class="info-banner-content">
+
+                <span>
+                    NEED ASSISTANCE?
+                </span>
+
+                <h3>
+                    We're here to help.
+                </h3>
+
+                <p>
+                    Having trouble submitting or tracking a grievance?
+                    Our support team is here to assist you.
+                </p>
+
+            </div>
+
+            <button
+                id="openSupportAssistantBtn"
+                class="info-banner-button"
+                type="button"
+            >
+                Open Civic Assistant
+            </button>
+
+        </section>
+
+        <section class="privacy-panel" aria-labelledby="privacyHeading">
+            <div class="privacy-panel-head">
+                <div>
+                    <h2 id="privacyHeading">Privacy &amp; your data (DPDP Act 2023)</h2>
+                    <p>
+                        CivicPulse never asks for Aadhaar numbers or bank credentials. Inspect the
+                        bilingual privacy notice or download a full JSON export of your records at
+                        any time.
+                    </p>
+                </div>
+                <div class="privacy-actions">
+                    <button id="privacyNoticeBtn" type="button" class="privacy-btn">
+                        View privacy notice
+                    </button>
+                    <button id="privacyExportBtn" type="button" class="privacy-btn primary">
+                        Download my data (JSON)
+                    </button>
+                </div>
+            </div>
+            <p id="privacyStatus" class="privacy-status" role="status" aria-live="polite"></p>
+        </section>
+
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="professional-footer">
+
+        <div>
+
+            <strong>
+                CivicPulse AI
+            </strong>
+
+            <span>
+                Public Grievance Management System
+            </span>
+
+        </div>
+
+        <p>
+            © 2026 CivicPulse AI. Citizen Service Portal.
+        </p>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="../js/app.js"></script>
+
+
+    <!-- =====================================================
+         CITIZEN INITIAL
+    ====================================================== -->
+
+    <script src="../js/dashboard-page.js"></script>
+    <script src="../js/civic-assistant.js"></script>
+
+
+</body>
+
+</html>

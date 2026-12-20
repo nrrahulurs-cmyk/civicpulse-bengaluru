@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | CivicPulse Bengaluru</title>
+
+    <link rel="stylesheet" href="../css/style.css?v=20261216g">
+    <meta name="theme-color" content="#0b3028">
+    <link rel="icon" href="../css/brand/civicpulse-logo.svg" type="image/svg+xml">
+    <script src="../js/theme.js"></script>
+</head>
+
+<body>
+
+    <main class="auth-container">
+        <aside class="auth-story"><a class="civic-wordmark" href="../index.html"><img class="civic-mark" src="../css/brand/civicpulse-logo-light.svg" width="44" height="44" alt=""><span>CivicPulse AI</span></a><p>Smarter Cities.<br>Stronger Communities.</p></aside><div class="auth-card login-box">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false"><span class="theme-moon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35a9 9 0 0 1-10.25-10.25 9 9 0 1 0 10.25 10.25Z"/></svg></span><span class="theme-sun"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg></span></button>
+        <h1>Municipal &amp; Agency Staff Login</h1>
+        <p>CivicPulse Bengaluru</p>
+
+        <form id="officerLoginForm">
+            <label for="email" class="field-label">Official Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Official Email"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password" class="field-label">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Login</button>
+        </form>
+
+        <section id="mfaChallengeSection" class="panel-section">
+            <h2>Administrator MFA Required</h2>
+            <p>
+                Enter the 6-digit TOTP code from your authenticator app (or single-use backup code).
+            </p>
+            <label for="mfaChallengeCode" class="sr-only">6-digit TOTP or backup code</label>
+            <input type="text" id="mfaChallengeCode" placeholder="6-digit TOTP or backup code" autocomplete="one-time-code">
+            <button type="button" id="submitMfaChallenge">Verify MFA &amp; Continue</button>
+        </section>
+
+        <section id="mfaEnrollSection" class="panel-section">
+            <h2>Mandatory Admin MFA Enrollment</h2>
+            <p>
+                Save your authenticator secret &amp; recovery codes below, then confirm with a 6-digit code.
+            </p>
+            <div id="mfaSecretDisplay" class="mono-box"></div>
+            <div id="mfaRecoveryDisplay" class="mono-box"></div>
+            <label for="mfaEnrollCode" class="sr-only">Confirm 6-digit TOTP code</label>
+            <input type="text" id="mfaEnrollCode" placeholder="Confirm 6-digit TOTP code" autocomplete="one-time-code">
+            <button type="button" id="submitMfaEnroll">Activate MFA &amp; Enter Dashboard</button>
+        </section>
+
+        <div id="message" role="status" aria-live="polite"></div>
+
+        <button type="button" id="toggleRecoveryBtn" class="secondary-btn">Account Recovery</button>
+        <section id="staffRecoverySection" class="panel-section">
+            <h2 class="sr-only">Staff Account Recovery</h2>
+            <label for="recoveryEmail" class="sr-only">Official email for password reset</label>
+            <input type="email" id="recoveryEmail" placeholder="Official email for password reset" autocomplete="email">
+            <button type="button" id="requestStaffRecovery">Request Recovery Token</button>
+            <label for="recoveryToken" class="sr-only">Single-use recovery token</label>
+            <input type="text" id="recoveryToken" placeholder="Single-use recovery token" autocomplete="one-time-code">
+            <label for="recoveryNewPassword" class="sr-only">New strong password (10+ characters)</label>
+            <input type="password" id="recoveryNewPassword" placeholder="New strong password (10+ chars)" autocomplete="new-password">
+            <button type="button" id="confirmStaffRecovery">Confirm Password Reset</button>
+        </section>
+
+        <p class="switch-page">
+            <a href="login.html">← Citizen Login</a>
+        </p>
+        </div>
+    </main>
+
+    <script src="../js/officer-login-page.js?v=20261216g"></script>
+
+</body>
+</html>

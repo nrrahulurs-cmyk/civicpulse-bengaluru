@@ -1,0 +1,35 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: ["--config", "backend/pyproject.toml"]
+
+  - repo: local
+    hooks:
+      - id: backend-mypy
+        name: Backend Mypy
+        entry: bash -c "cd backend && mypy ."
+        language: system
+        pass_filenames: false
+      - id: frontend-typecheck-lint
+        name: Monorepo TS Typecheck & ESLint
+        entry: bash -c "npm run typecheck && npm run lint"
+        language: system
+        pass_filenames: false
+      - id: legacy-js-syntax
+        name: Legacy Frontend JS Syntax
+        entry: bash -c "node --check frontend/js/app.js && node --check frontend/js/officer-dashboard.js"
+        language: system
+        pass_filenames: false

@@ -1,0 +1,25 @@
+[Unit]
+Description=CivicPulse Bengaluru (CivicHelp) FastAPI Server
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=civicpulse
+Group=civicpulse
+WorkingDirectory=/opt/civicpulse/backend
+EnvironmentFile=/etc/civicpulse/civicpulse.env
+Environment=FREE_ONLY=true
+Environment=ENABLE_EMBEDDED_TELEGRAM_WORKER=false
+ExecStart=/opt/civicpulse/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8001 --workers 2
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/civicpulse/backend/uploads /tmp
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

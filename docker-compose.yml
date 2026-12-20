@@ -1,0 +1,169 @@
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: infra/docker/postgres.Dockerfile
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-civicpulse}
+      POSTGRES_USER: ${POSTGRES_USER:-civicpulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-civicpulse_dev_change_me}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-civicpulse}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    profiles: ["oidc"]
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if [ -z "$$KEYCLOAK_ADMIN" ] || [ -z "$$KEYCLOAK_ADMIN_PASSWORD" ]; then
+          echo "ERROR: KEYCLOAK_ADMIN and KEYCLOAK_ADMIN_PASSWORD must be set in environment." >&2
+          exit 1
+        fi
+        exec /opt/keycloak/bin/kc.sh start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-}
+      KC_HTTP_PORT: 8080
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./infra/oidc:/opt/keycloak/data/import:ro
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      FREE_ONLY: ${FREE_ONLY:-true}
+      ENABLE_EMBEDDED_TELEGRAM_WORKER: ${ENABLE_EMBEDDED_TELEGRAM_WORKER:-true}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      TELEGRAM_USER_RATE_LIMIT_MAX: ${TELEGRAM_USER_RATE_LIMIT_MAX:-30}
+      TELEGRAM_USER_RATE_LIMIT_WINDOW_SECONDS: ${TELEGRAM_USER_RATE_LIMIT_WINDOW_SECONDS:-60}
+      API_HOST: 0.0.0.0
+      API_PORT: 8001
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-civicpulse}:${POSTGRES_PASSWORD:-civicpulse_dev_change_me}@postgres:5432/${POSTGRES_DB:-civicpulse}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:-}
+      OIDC_MODE: ${OIDC_MODE:-embedded_dev}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:-http://keycloak:8080/realms/civicpulse-bengaluru}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:-civicpulse-api}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_MODE: ${TELEGRAM_MODE:-polling}
+      TELEGRAM_WEBHOOK_URL: ${TELEGRAM_WEBHOOK_URL:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+      # The second name is the old one, so existing installations keep their identities.
+      MESSAGING_IDENTITY_KEY: ${MESSAGING_IDENTITY_KEY:-${WHATSAPP_PHONE_HMAC_SALT:-}}
+      LOCAL_LLM_ENABLED: ${LOCAL_LLM_ENABLED:-true}
+      LOCAL_LLM_BASE_URL: ${LOCAL_LLM_BASE_URL:-http://host.docker.internal:11434}
+      LOCAL_LLM_MODEL: ${LOCAL_LLM_MODEL:-gemma3:4b}
+      LOCAL_EMBED_MODEL: ${LOCAL_EMBED_MODEL:-qwen3-embedding:0.6b}
+      CLOUDFLARE_AI_ENABLED: ${CLOUDFLARE_AI_ENABLED:-false}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      WHISPER_ENABLED: ${WHISPER_ENABLED:-true}
+      WHISPER_DEVICE: cpu
+      WHISPER_MODEL_NAME: ${WHISPER_MODEL_NAME:-turbo}
+      WHISPER_ALLOW_DOWNLOAD: "false"
+      XDG_CACHE_HOME: /app/model-cache
+      # The fixed address of nginx on the "edge" network below.
+      TRUSTED_PROXIES: 172.30.250.2
+      ALLOWED_ORIGINS: http://127.0.0.1:3000,http://127.0.0.1:3001,http://127.0.0.1:8080
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - uploads_data:/app/backend/uploads
+      - ${WHISPER_MODEL_CACHE:-whisper_models}:/app/model-cache/whisper:ro
+      - ${CLAMAV_DATABASE_PATH:-clamav_signatures}:/var/lib/clamav:ro
+    networks: [default, edge]
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/healthz', timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ai-worker:
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    command: ["python", "-m", "workers.ai_worker", "health"]
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+    depends_on:
+      - api
+
+  citizen-web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        WORKSPACE_NAME: "@civicpulse/citizen-web"
+        WORKSPACE_DIR: apps/citizen-web
+        APP_PORT: 3000
+    environment:
+      WORKSPACE_NAME: "@civicpulse/citizen-web"
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:8001
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [default, edge]
+    depends_on:
+      - api
+
+  gov-web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        WORKSPACE_NAME: "@civicpulse/gov-web"
+        WORKSPACE_DIR: apps/gov-web
+        APP_PORT: 3001
+    environment:
+      WORKSPACE_NAME: "@civicpulse/gov-web"
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:8001
+    ports:
+      - "127.0.0.1:3001:3001"
+    networks: [default, edge]
+    depends_on:
+      - api
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./infra/docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      edge:
+        ipv4_address: 172.30.250.2
+    depends_on:
+      - api
+      - citizen-web
+      - gov-web
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.30.250.0/24
+
+volumes:
+  clamav_signatures:
+  pgdata:
+  uploads_data:
+  whisper_models:

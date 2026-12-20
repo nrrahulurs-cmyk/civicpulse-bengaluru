@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS launchd LaunchAgent template for running CivicHelp (API + embedded Telegram bot)
+  continuously in the background independent of Antigravity or any terminal remaining open.
+
+  Install manually (ONLY when approved by the operator):
+    1. Replace __REPO_ROOT__ and __PYTHON_BIN__ with your actual paths.
+    2. cp infra/launchd/in.bengaluru.civicpulse.api.plist ~/Library/LaunchAgents/
+    3. launchctl load -w ~/Library/LaunchAgents/in.bengaluru.civicpulse.api.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>in.bengaluru.civicpulse.api</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__PYTHON_BIN__</string>
+        <string>-m</string>
+        <string>uvicorn</string>
+        <string>main:app</string>
+        <string>--host</string>
+        <string>127.0.0.1</string>
+        <string>--port</string>
+        <string>8001</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__REPO_ROOT__/backend</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>FREE_ONLY</key>
+        <string>true</string>
+        <key>ENABLE_EMBEDDED_TELEGRAM_WORKER</key>
+        <string>true</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>__REPO_ROOT__/logs/civicpulse-api.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>__REPO_ROOT__/logs/civicpulse-api.err.log</string>
+</dict>
+</plist>

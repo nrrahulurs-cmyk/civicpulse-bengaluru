@@ -1,0 +1,122 @@
+{
+  "realm": "civicpulse-bengaluru",
+  "displayName": "CivicPulse Bengaluru (GBA & City Corporations Identity)",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": true,
+  "resetPasswordAllowed": true,
+  "rememberMe": false,
+  "verifyEmail": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "minimumQuickLoginWaitSeconds": 60,
+  "waitIncrementSeconds": 900,
+  "quickLoginCheckMilliSeconds": 1000,
+  "failureFactor": 5,
+  "accessTokenLifespan": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 28800,
+  "offlineSessionIdleTimeout": 604800,
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0,
+  "passwordPolicy": "length(10) and upperCase(1) and lowerCase(1) and digits(1) and specialChars(1) and notUsername and hashAlgorithm(bcrypt)",
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "otpPolicyLookAheadWindow": 1,
+  "roles": {
+    "realm": [
+      { "name": "citizen", "description": "Registered Bengaluru resident" },
+      { "name": "field_worker", "description": "Assigned municipal field worker" },
+      { "name": "ward_officer", "description": "Ward-scoped officer" },
+      { "name": "dept_officer", "description": "Department or agency officer" },
+      { "name": "supervisor", "description": "Corporation supervisor" },
+      { "name": "corp_admin", "description": "City Corporation administrator (MFA required)" },
+      { "name": "gba_admin", "description": "Greater Bengaluru Authority administrator (MFA required)" },
+      { "name": "auditor", "description": "Read-only statutory & compliance auditor" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "civicpulse-citizen",
+      "name": "CivicPulse Bengaluru Citizen Web & Mobile",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://127.0.0.1:3000/*##http://127.0.0.1:5500/*"
+      },
+      "redirectUris": [
+        "http://127.0.0.1:8001/api/v1/auth/oidc/callback",
+        "http://127.0.0.1:3000/auth/callback",
+        "http://127.0.0.1:5500/pages/login.html"
+      ],
+      "webOrigins": [
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:5500",
+        "http://127.0.0.1:8001"
+      ]
+    },
+    {
+      "clientId": "civicpulse-gov",
+      "name": "CivicPulse Bengaluru Staff & Authority Portal",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "acr.loa.map": "{\"2\":\"otp\"}"
+      },
+      "redirectUris": [
+        "http://127.0.0.1:8001/api/v1/auth/oidc/callback",
+        "http://127.0.0.1:3001/auth/callback",
+        "http://127.0.0.1:5500/pages/officer-login.html"
+      ],
+      "webOrigins": [
+        "http://127.0.0.1:3001",
+        "http://127.0.0.1:5500",
+        "http://127.0.0.1:8001"
+      ],
+      "protocolMappers": [
+        {
+          "name": "role_code",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "role_code",
+            "claim.name": "role_code",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "org_code",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "org_code",
+            "claim.name": "org_code",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": []
+}

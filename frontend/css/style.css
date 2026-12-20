@@ -1,0 +1,5 @@
+/* CivicPulse AI frontend stylesheet entry point. */
+@import url("./tokens.css?v=20261216g");
+@import url("./base.css?v=20261216g");
+@import url("./components.css?v=20261216g");
+@import url("./portals.css?v=20261216g");

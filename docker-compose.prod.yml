@@ -1,0 +1,124 @@
+# Production Docker Compose overlay for CivicPulse Bengaluru (CivicHelp).
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml config -q
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Enforces:
+# - Non-default required secrets (fails fast if missing)
+# - FREE_ONLY=true (blocks paid LLM endpoints, paid broadcasts, Telegram Stars)
+# - Dedicated supervised telegram-worker process with restart: unless-stopped
+# - Log rotation and least-privilege container options
+
+x-prod-logging: &prod-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  postgres:
+    restart: unless-stopped
+    logging: *prod-logging
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-civicpulse}
+      POSTGRES_USER: ${POSTGRES_USER:-civicpulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in production}
+
+  api:
+    restart: unless-stopped
+    logging: *prod-logging
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      FREE_ONLY: ${FREE_ONLY:-true}
+      ENABLE_EMBEDDED_TELEGRAM_WORKER: "false"
+      SEED_DEMO_DATA: "false"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-civicpulse}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}@postgres:5432/${POSTGRES_DB:-civicpulse}
+      AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET (>=32 chars) must be set in production}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?MFA_ENCRYPTION_KEY (>=32 chars) must be set in production}
+      MESSAGING_IDENTITY_KEY: ${MESSAGING_IDENTITY_KEY:?MESSAGING_IDENTITY_KEY (>=32 chars) must be set in production}
+      OIDC_MODE: ${OIDC_MODE:-external}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?OIDC_ISSUER_URL (https://...) must be set in production}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?ALLOWED_ORIGINS must be explicitly set in production}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_MODE: ${TELEGRAM_MODE:-webhook}
+      TELEGRAM_WEBHOOK_URL: ${TELEGRAM_WEBHOOK_URL:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/readyz', timeout=4)\""]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+
+  telegram-worker:
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    command: ["python", "-m", "workers.telegram_worker_main"]
+    restart: unless-stopped
+    logging: *prod-logging
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      FREE_ONLY: ${FREE_ONLY:-true}
+      SEED_DEMO_DATA: "false"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-civicpulse}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}@postgres:5432/${POSTGRES_DB:-civicpulse}
+      AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET must be set}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?MFA_ENCRYPTION_KEY must be set}
+      MESSAGING_IDENTITY_KEY: ${MESSAGING_IDENTITY_KEY:?MESSAGING_IDENTITY_KEY must be set}
+      OIDC_MODE: ${OIDC_MODE:-external}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?OIDC_ISSUER_URL must be set}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?ALLOWED_ORIGINS must be set}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?TELEGRAM_BOT_TOKEN must be set for telegram-worker}
+      TELEGRAM_MODE: ${TELEGRAM_MODE:-webhook}
+      TELEGRAM_WEBHOOK_URL: ${TELEGRAM_WEBHOOK_URL:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+      TELEGRAM_USER_RATE_LIMIT_MAX: ${TELEGRAM_USER_RATE_LIMIT_MAX:-30}
+      TELEGRAM_USER_RATE_LIMIT_WINDOW_SECONDS: ${TELEGRAM_USER_RATE_LIMIT_WINDOW_SECONDS:-60}
+      LOCAL_LLM_ENABLED: ${LOCAL_LLM_ENABLED:-true}
+      LOCAL_LLM_BASE_URL: ${LOCAL_LLM_BASE_URL:-http://host.docker.internal:11434}
+      LOCAL_LLM_MODEL: ${LOCAL_LLM_MODEL:-gemma3:4b}
+      LOCAL_EMBED_MODEL: ${LOCAL_EMBED_MODEL:-qwen3-embedding:0.6b}
+      CLOUDFLARE_AI_ENABLED: ${CLOUDFLARE_AI_ENABLED:-false}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      WHISPER_ENABLED: ${WHISPER_ENABLED:-true}
+      WHISPER_DEVICE: cpu
+      WHISPER_MODEL_NAME: ${WHISPER_MODEL_NAME:-turbo}
+      WHISPER_ALLOW_DOWNLOAD: "false"
+      XDG_CACHE_HOME: /app/model-cache
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      CIVICPULSE_WORKER_HEARTBEAT: /tmp/civicpulse_worker_alive
+    volumes:
+      - uploads_data:/app/backend/uploads
+      - ${WHISPER_MODEL_CACHE:-whisper_models}:/app/model-cache/whisper:ro
+      - ${CLAMAV_DATABASE_PATH:-clamav_signatures}:/var/lib/clamav:ro
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/civicpulse_worker_alive && test \"$(find /tmp/civicpulse_worker_alive -mmin -2)\""]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+
+  citizen-web:
+    restart: unless-stopped
+    logging: *prod-logging
+
+  gov-web:
+    restart: unless-stopped
+    logging: *prod-logging
+
+  nginx:
+    restart: unless-stopped
+    logging: *prod-logging
+    security_opt:
+      - no-new-privileges:true

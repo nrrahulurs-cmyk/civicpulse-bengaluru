@@ -1,0 +1,12 @@
+{
+  "name": "@civicpulse/contracts",
+  "version": "0.2.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

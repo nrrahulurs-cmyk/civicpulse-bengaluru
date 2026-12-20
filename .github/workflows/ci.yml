@@ -1,0 +1,54 @@
+name: CivicPulse Bengaluru CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Python dependencies and dev tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt ruff mypy pytest
+      - name: Ruff lint
+        run: ruff check .
+      - name: Mypy type check
+        run: mypy .
+      - name: Pytest suite
+        run: python -m pytest -v
+      - name: AI worker health check
+        run: python -m workers.ai_worker health
+
+  frontend-monorepo-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install npm workspaces
+        run: npm ci --no-audit --no-fund
+      - name: Legacy JS syntax check
+        run: |
+          node --check frontend/js/app.js
+          node --check frontend/js/officer-dashboard.js
+      - name: TypeScript typecheck across apps & packages
+        run: npm run typecheck
+      - name: ESLint across apps & packages
+        run: npm run lint
+      - name: Prettier format check
+        run: npm run format:check
+      - name: Build Next.js portals
+        run: npm run build:web

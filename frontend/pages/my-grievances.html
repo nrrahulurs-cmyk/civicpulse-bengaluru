@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Grievances - CivicPulse AI</title>
+
+    <link rel="stylesheet" href="../css/style.css?v=20261216g">
+
+    <meta name="theme-color" content="#0b3028">
+    <link rel="icon" href="../css/brand/civicpulse-logo.svg" type="image/svg+xml">
+    <script src="../js/theme.js"></script>
+</head>
+
+
+<body class="civic-workspace">
+    <a class="civic-skip" href="#main-content">Skip to content</a>
+    <aside class="civic-sidebar" id="civic-sidebar">
+        <div class="civic-sidebar-heading"><a class="civic-wordmark" href="dashboard.html"><img class="civic-mark" src="../css/brand/civicpulse-logo-light.svg" width="44" height="44" alt=""><span>CivicPulse AI</span></a><button type="button" data-menu-close aria-label="Close navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+        <nav aria-label="Portal navigation"><a href="dashboard.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10H3zM9 20v-6h6v6"/></svg><span>Overview</span></a>
+<a href="submit-grievance.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Report an issue</span></a>
+<a href="my-grievances.html" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4"/></svg><span>My grievances</span></a>
+<a href="track-grievance.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>Track a grievance</span></a>
+<a href="notifications.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16h12l-2-3V9a4 4 0 0 0-8 0v4zm4 4h4"/></svg><span>Notifications</span></a></nav>
+    </aside>
+    <button class="civic-backdrop" type="button" data-menu-backdrop aria-label="Close navigation" tabindex="-1" hidden></button>
+
+    <!-- ========================================
+         TOP NAVIGATION
+    ========================================= -->
+
+    <header class="civic-page-header">
+        <button class="civic-menu-toggle" type="button" data-menu-toggle aria-controls="civic-sidebar" aria-expanded="false" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+
+        <div class="brand"><img class="civic-mark" src="../css/brand/civicpulse-logo.svg" width="44" height="44" alt="">
+
+            <span class="brand-title">CivicPulse AI</span>
+
+            <span>Public Grievance Management System</span>
+
+        </div>
+
+
+        <div class="civic-header-actions">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false"><span class="theme-moon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35a9 9 0 0 1-10.25-10.25 9 9 0 1 0 10.25 10.25Z"/></svg></span><span class="theme-sun"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg></span></button>
+
+            <span id="welcomeName">
+                Welcome, Citizen
+            </span>
+
+            <button id="logoutButton">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ========================================
+         MAIN CONTENT
+    ========================================= -->
+
+    <main id="main-content" class="grievances-page">
+
+        <div class="page-header">
+
+            <div>
+
+                <a href="dashboard.html" class="back-link">
+                    ← Back to Dashboard
+                </a>
+
+                <h1>My Grievances</h1>
+
+                <p>
+                    View and track all the grievances you have submitted.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ========================================
+             LOADING MESSAGE
+        ========================================= -->
+
+        <div id="grievancesLoading" class="grievances-message">
+
+            Loading your grievances...
+
+        </div>
+
+
+
+        <!-- ========================================
+             GRIEVANCES CONTAINER
+        ========================================= -->
+
+        <div id="grievancesContainer">
+
+            <!-- Grievances will appear here -->
+
+        </div>
+
+
+
+        <!-- ========================================
+             EMPTY STATE
+        ========================================= -->
+
+        <div
+            id="noGrievances"
+            class="empty-grievances"
+            style="display: none;"
+        >
+
+            <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h4"/></svg>
+            </div>
+
+            <h3>No grievances yet</h3>
+
+            <p>
+                You haven't submitted any grievances.
+            </p>
+
+            <a
+                href="submit-grievance.html"
+                class="submit-grievance-link"
+            >
+                Submit a Grievance
+            </a>
+
+        </div>
+
+    </main>
+
+
+
+    <script src="../js/app.js"></script>
+    <script src="../js/civic-assistant.js"></script>
+
+</body>
+
+</html>

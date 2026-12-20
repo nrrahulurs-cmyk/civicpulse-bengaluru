@@ -1,0 +1,20 @@
+{
+  "name": "@civicpulse/gov-web",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3001",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3001",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@civicpulse/contracts": "*",
+    "@civicpulse/design-tokens": "*",
+    "maplibre-gl": "^5.24.2",
+    "next": "^15.1.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

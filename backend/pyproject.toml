@@ -1,0 +1,49 @@
+[project]
+name = "civicpulse-bengaluru-api"
+version = "0.2.0"
+description = "CivicPulse Bengaluru modular FastAPI backend and AI workers"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn==0.30.6",
+    "python-multipart>=0.0.9",
+    "python-dotenv==1.0.1",
+    "pydantic>=2.9.2",
+    "pydantic-settings>=2.5.2",
+    "SQLAlchemy==2.0.41",
+    "alembic==1.20.1",
+    "psycopg[binary]==3.3.10",
+    "geoalchemy2==0.21.0",
+    "pgvector==0.5.1",
+    "scikit-learn==1.7.1",
+    "joblib==1.5.1",
+    "bcrypt==4.2.0",
+    "PyJWT[crypto]==2.11.0",
+    "cryptography==45.0.3",
+    "httpx==0.27.2",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = ["__pycache__", ".pytest_cache", "uploads", "secrets"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["E501", "B008", "S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S105", "S106"]
+"database/database.py" = ["S105", "S106"]
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+exclude = ["uploads", "secrets", "__pycache__"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

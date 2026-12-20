@@ -1,0 +1,53 @@
+{
+  "dataset_version": "gba-2025-delimitation-v1",
+  "schema_version": "1.0",
+  "total_official_wards": 369,
+  "expected_corporation_ward_counts": {
+    "WEST": 112,
+    "NORTH": 72,
+    "SOUTH": 72,
+    "CENTRAL": 63,
+    "EAST": 50
+  },
+  "files": [
+    {
+      "filename": "corporations_and_agencies.json",
+      "sha256": "a1dbeb5ce25cd64330ec7a4a7cbae57e5f2ddb4ce997ce60c95fb41d4d7cafa5",
+      "bytes": 8473,
+      "license": "Public statutory reference",
+      "source_url": "https://prsindia.org; Karnataka Act No. 36 of 2025 (Greater Bengaluru Governance Act, 2024)",
+      "feature_count": 13,
+      "retrieved_at": "2026-12-11",
+      "notes": "Verified GBA apex, 5 City Corporations, and civic agency helplines/portals (EN/KN)."
+    },
+    {
+      "filename": "corporation_bengaluru.geojson",
+      "sha256": "8236c81f086394aae17fc248e9a09c4a58874e751e8060d4b4f6878c62891fbe",
+      "bytes": 447746,
+      "license": "CC0-1.0",
+      "source_url": "https://data.bharatlas.com/admin/corporation-bengaluru/corporation_bengaluru.14543cb7.geojson",
+      "feature_count": 5,
+      "retrieved_at": "2026-12-11",
+      "notes": "OpenCity Bengaluru / Bharatlas GBA 5 City Corporation boundary polygons."
+    },
+    {
+      "filename": "wards_bengaluru_gba.geojson",
+      "sha256": "53733db2674e9e1283dcc57172945b3b1963d2c25d84e57f571e49d3880af11e",
+      "bytes": 4623478,
+      "license": "CC0-1.0",
+      "source_url": "https://data.bharatlas.com/admin/wards-bengaluru-gba/wards_bengaluru_gba.a181f1d8.geojson",
+      "feature_count": 369,
+      "retrieved_at": "2026-12-11",
+      "notes": "OpenCity Bengaluru / Bharatlas GBA 369-ward delimitation boundary polygons with EN/KN names."
+    }
+  ],
+  "routing_provenance": {
+    "act_effective_date": "2025-05-15",
+    "corporation_notification_date": "2025-09-02",
+    "ward_delimitation_publication_date": "2025-11-19",
+    "government_publication": "https://bengaluruwest.karnataka.gov.in/about-gba",
+    "gazette_and_amendment_index": "https://data.opencity.in/dataset/gba-wards-delimitation-2025",
+    "geometry_note": "CC0 digitization of published boundaries. See government notices for official names and amendments.",
+    "central_ward_corrigendum_date": "2025-12-01"
+  }
+}

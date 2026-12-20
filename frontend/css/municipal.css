@@ -1,0 +1,283 @@
+.municipal .civic-sidebar nav strong {
+  margin-top: 18px;
+}
+.municipal .officer-stat {
+  padding: 16px 20px;
+}
+.municipal .officer-stat strong {
+  font-size: 28px;
+}
+.municipal .officer-stat:first-child {
+  background: var(--forest);
+}
+.municipal .officer-stat:first-child span {
+  color: var(--on-forest);
+}
+.municipal .officer-stat:first-child strong {
+  color: var(--lime);
+}
+.municipal .case-title span {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.municipal .officer-table td {
+  padding-block: 12px;
+}
+.municipal .officer-filters {
+  padding-top: 8px;
+}
+.municipal .officer-filters :is(input, select),
+#municipalFilters select {
+  min-height: 36px;
+}
+#municipalFilters {
+  padding: 0 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#municipalFilters label {
+  font-size: 13px;
+  color: var(--muted);
+}
+#municipalFilters select {
+  margin-inline-start: 8px;
+}
+#municipalFilters :is(select, button),
+#municipalBoard :is(input, select, button),
+.case-nav button {
+  font: 600 13px var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  padding: 8px 10px;
+}
+#municipalFilters button,
+#municipalBoard button,
+.case-nav button {
+  cursor: pointer;
+}
+#municipalFilters button:hover,
+#municipalBoard button:hover,
+.case-nav button:hover {
+  background: var(--surface-2);
+}
+.deadline {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.deadline[data-deadline="overdue"] {
+  color: var(--danger);
+}
+.deadline[data-deadline="soon"] {
+  color: var(--warning);
+}
+.municipal #grievanceDetailsModal {
+  justify-content: flex-end;
+  padding: 0;
+  backdrop-filter: blur(4px);
+}
+.municipal .civic-dialog {
+  width: min(100%, 720px);
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+  padding: 0 24px 24px;
+}
+.municipal .civic-dialog-header {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  padding: 10px 24px;
+  margin: 0 -24px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+}
+.municipal .civic-dialog-header h2 {
+  font-size: 16px;
+}
+.municipal .case-hero h3 {
+  margin: 4px 0;
+  font-size: clamp(20px, 4vw, 26px);
+  letter-spacing: -0.03em;
+}
+.municipal .case-hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.case-nav button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--on-lime);
+  border-color: transparent;
+}
+.municipal .case-update {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+.municipal .case-update h3 {
+  margin: 0;
+}
+.municipal .case-update button {
+  justify-self: start;
+}
+.municipal .case-update textarea {
+  min-height: 52px;
+}
+.municipal [data-municipal-panel] > h3 {
+  margin-top: 10px;
+}
+.municipal [data-municipal-panel] > p {
+  margin: 8px 0;
+}
+#municipalBoard {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: var(--shadow-card);
+}
+.municipal-board-head,
+.municipal-board-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.municipal-board-head h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.municipal-board-head p,
+#municipalBoard small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.municipal-board-head p {
+  margin: 4px 0;
+}
+.municipal-board-controls input {
+  flex: 1;
+  min-width: min(240px, 100%);
+}
+#municipalBoard table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+#municipalBoard :is(td, th) {
+  padding: 12px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+}
+#municipalBoard th {
+  font-size: 13px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+#municipalBoard summary {
+  cursor: pointer;
+  color: var(--success);
+}
+#municipalBoard .work-open {
+  color: var(--success);
+}
+@media (max-width: 650px) {
+  .municipal .officer-stat {
+    padding: 12px;
+  }
+  #municipalFilters {
+    padding-inline: 12px;
+  }
+  .municipal .civic-dialog {
+    padding-inline: 14px;
+  }
+  .municipal .civic-dialog-header {
+    margin-inline: -14px;
+    padding-inline: 14px;
+  }
+  #municipalBoard {
+    padding: 12px;
+  }
+  #municipalBoard :is(table, tbody, tr) {
+    display: block;
+  }
+  #municipalBoard thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #municipalBoard td {
+    display: block;
+    border: 0;
+    padding: 5px 0;
+  }
+  #municipalBoard td::before {
+    content: attr(data-label);
+    display: inline-block;
+    min-width: 95px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  #municipalBoard tr {
+    border-top: 1px solid var(--line);
+    padding: 8px 0;
+  }
+}
+.comparison-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-2);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.comparison-stage img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.comparison-stage img:last-child {
+  clip-path: inset(0 calc(100% - var(--reveal, 50%)) 0 0);
+  background: var(--surface-2);
+}
+.comparison-stage::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--reveal, 50%);
+  border-left: 2px solid var(--lime);
+  pointer-events: none;
+}
+.evidence-comparison input[type="range"] {
+  accent-color: var(--success);
+  padding: 0;
+}

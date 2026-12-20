@@ -1,0 +1,168 @@
+{
+  "dataset_version": "gba-2025-delimitation-v1",
+  "legal_basis": "Greater Bengaluru Governance Act, 2024 (Karnataka Act No. 36 of 2025); Greater Bengaluru Authority constituted 2025-08-26; 5 City Corporations operationalized 2025-09-02",
+  "total_official_wards": 369,
+  "authority": {
+    "org_code": "GBA",
+    "jurisdiction_code": "GBA_APEX",
+    "org_type": "authority",
+    "name_en": "Greater Bengaluru Authority",
+    "name_kn": "ಗ್ರೇಟರ್ ಬೆಂಗಳೂರು ಪ್ರಾಧಿಕಾರ",
+    "helpline": "1533",
+    "portal_url": "https://nammabengaluru.org.in"
+  },
+  "corporations": [
+    {
+      "org_code": "WEST",
+      "jurisdiction_code": "CORP_WEST",
+      "geojson_corporation_key": "West",
+      "geojson_corporation_id": "5",
+      "geojson_namecol": "Bengaluru West City Corporation",
+      "name_en": "Bengaluru West City Corporation",
+      "name_kn": "ಬೆಂಗಳೂರು ಪಶ್ಚಿಮ ನಗರ ಪಾಲಿಕೆ",
+      "official_ward_count": 112,
+      "helpline": "1533",
+      "portal_url": "https://nammabengaluru.org.in"
+    },
+    {
+      "org_code": "NORTH",
+      "jurisdiction_code": "CORP_NORTH",
+      "geojson_corporation_key": "North",
+      "geojson_corporation_id": "2",
+      "geojson_namecol": "Bengaluru North City Corporation",
+      "name_en": "Bengaluru North City Corporation",
+      "name_kn": "ಬೆಂಗಳೂರು ಉತ್ತರ ನಗರ ಪಾಲಿಕೆ",
+      "official_ward_count": 72,
+      "helpline": "1533",
+      "portal_url": "https://nammabengaluru.org.in"
+    },
+    {
+      "org_code": "SOUTH",
+      "jurisdiction_code": "CORP_SOUTH",
+      "geojson_corporation_key": "South",
+      "geojson_corporation_id": "4",
+      "geojson_namecol": "Bengaluru South City Corporation",
+      "name_en": "Bengaluru South City Corporation",
+      "name_kn": "ಬೆಂಗಳೂರು ದಕ್ಷಿಣ ನಗರ ಪಾಲಿಕೆ",
+      "official_ward_count": 72,
+      "helpline": "1533",
+      "portal_url": "https://nammabengaluru.org.in"
+    },
+    {
+      "org_code": "CENTRAL",
+      "jurisdiction_code": "CORP_CENTRAL",
+      "geojson_corporation_key": "Central",
+      "geojson_corporation_id": "1",
+      "geojson_namecol": "Bengaluru Central City Corporation",
+      "name_en": "Bengaluru Central City Corporation",
+      "name_kn": "ಬೆಂಗಳೂರು ಕೇಂದ್ರ ನಗರ ಪಾಲಿಕೆ",
+      "official_ward_count": 63,
+      "helpline": "1533",
+      "portal_url": "https://nammabengaluru.org.in"
+    },
+    {
+      "org_code": "EAST",
+      "jurisdiction_code": "CORP_EAST",
+      "geojson_corporation_key": "East",
+      "geojson_corporation_id": "3",
+      "geojson_namecol": "Bengaluru East City Corporation",
+      "name_en": "Bengaluru East City Corporation",
+      "name_kn": "ಬೆಂಗಳೂರು ಪೂರ್ವ ನಗರ ಪಾಲಿಕೆ",
+      "official_ward_count": 50,
+      "helpline": "1533",
+      "portal_url": "https://nammabengaluru.org.in"
+    }
+  ],
+  "agencies": [
+    {
+      "agency_code": "GBA_CORP",
+      "org_code": "GBA",
+      "org_type": "authority",
+      "name_en": "GBA & Five City Corporations (Sahaaya 2.0)",
+      "name_kn": "ಜಿಬಿಎ ಮತ್ತು ಐದು ನಗರ ಪಾಲಿಕೆಗಳು (ಸಹಾಯ 2.0)",
+      "domain_en": "Municipal roads, potholes, solid waste, streetlights, stormwater drains, municipal public health",
+      "domain_kn": "ನಗರ ರಸ್ತೆಗಳು, ಗುಂಡಿಗಳು, ಘನ ತ್ಯಾಜ್ಯ, ಬೀದಿ ದೀಪಗಳು, ಮಳೆನೀರು ಚರಂಡಿಗಳು, ನಗರ ಸಾರ್ವಜನಿಕ ಆರೋಗ್ಯ",
+      "helpline": "1533",
+      "portal_url": "https://nammabengaluru.org.in"
+    },
+    {
+      "agency_code": "BWSSB",
+      "org_code": "BWSSB",
+      "org_type": "parastatal_agency",
+      "name_en": "Bangalore Water Supply and Sewerage Board",
+      "name_kn": "ಬೆಂಗಳೂರು ನೀರು ಸರಬರಾಜು ಮತ್ತು ಒಳಚರಂಡಿ ಮಂಡಳಿ",
+      "domain_en": "Drinking water supply, water contamination, underground drainage (UGD), sewage overflow, manholes",
+      "domain_kn": "ಕುಡಿಯುವ ನೀರು ಸರಬರಾಜು, ನೀರು ಕಲುಷಿತಗೊಳ್ಳುವಿಕೆ, ಒಳಚರಂಡಿ (UGD), ಚರಂಡಿ ತುಂಬಿ ಹರಿಯುವುದು, ಮ್ಯಾನ್‌ಹೋಲ್‌ಗಳು",
+      "helpline": "1916",
+      "portal_url": "https://cms.bwssb.gov.in"
+    },
+    {
+      "agency_code": "BESCOM",
+      "org_code": "BESCOM",
+      "org_type": "parastatal_agency",
+      "name_en": "Bangalore Electricity Supply Company",
+      "name_kn": "ಬೆಂಗಳೂರು ವಿದ್ಯುತ್ ಸರಬರಾಜು ಕಂಪನಿ",
+      "domain_en": "Power outages, snapped/live overhead wires, transformer faults, metering",
+      "domain_kn": "ವಿದ್ಯುತ್ ವ್ಯತ್ಯಯ, ತುಂಡಾದ/ಜೀವಂತ ವಿದ್ಯುತ್ ತಂತಿಗಳು, ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್ ದೋಷಗಳು, ಮೀಟರ್ ಸಮಸ್ಯೆಗಳು",
+      "helpline": "1912",
+      "portal_url": "https://www.bescom.co.in"
+    },
+    {
+      "agency_code": "BDA",
+      "org_code": "BDA",
+      "org_type": "parastatal_agency",
+      "name_en": "Bangalore Development Authority",
+      "name_kn": "ಬೆಂಗಳೂರು ಅಭಿವೃದ್ಧಿ ಪ್ರಾಧಿಕಾರ",
+      "domain_en": "Master planning, BDA layouts, site allotments, development infrastructure",
+      "domain_kn": "ಮಾಸ್ಟರ್ ಪ್ಲಾನ್, ಬಿಡಿಎ ಬಡಾವಣೆಗಳು, ನಿವೇಶನ ಹಂಚಿಕೆ, ಅಭಿವೃದ್ಧಿ ಮೂಲಸೌಕರ್ಯ",
+      "helpline": null,
+      "portal_url": null
+    },
+    {
+      "agency_code": "BTP",
+      "org_code": "BTP",
+      "org_type": "parastatal_agency",
+      "name_en": "Bengaluru Traffic Police",
+      "name_kn": "ಬೆಂಗಳೂರು ಸಂಚಾರ ಪೊಲೀಸ್",
+      "domain_en": "Traffic signal faults, congestion management, traffic safety enforcement",
+      "domain_kn": "ಸಂಚಾರ ಸಿಗ್ನಲ್ ದೋಷಗಳು, ಸಂಚಾರ ದಟ್ಟಣೆ ನಿರ್ವಹಣೆ, ಸಂಚಾರ ಸುರಕ್ಷತಾ ಕ್ರಮ",
+      "helpline": "1073",
+      "portal_url": "https://btp.karnataka.gov.in"
+    },
+    {
+      "agency_code": "KSPCB",
+      "org_code": "KSPCB",
+      "org_type": "parastatal_agency",
+      "name_en": "Karnataka State Pollution Control Board",
+      "name_kn": "ಕರ್ನಾಟಕ ರಾಜ್ಯ ಮಾಲಿನ್ಯ ನಿಯಂತ್ರಣ ಮಂಡಳಿ",
+      "domain_en": "Industrial air/water pollution, hazardous waste, environmental noise violations",
+      "domain_kn": "ಕೈಗಾರಿಕಾ ವಾಯು/ಜಲ ಮಾಲಿನ್ಯ, ಅಪಾಯಕಾರಿ ತ್ಯಾಜ್ಯ, ಪರಿಸರ ಶಬ್ದ ಮಾಲಿನ್ಯ ಉಲ್ಲಂಘನೆ",
+      "helpline": "080-25589112",
+      "portal_url": "https://kspcb.karnataka.gov.in"
+    },
+    {
+      "agency_code": "SAKALA",
+      "org_code": "SAKALA",
+      "org_type": "parastatal_agency",
+      "name_en": "Sakala Mission (Karnataka Guarantee of Services to Citizens)",
+      "name_kn": "ಸಕಾಲ ಮಿಷನ್ (ನಾಗರಿಕ ಸೇವಾ ಖಾತರಿ)",
+      "domain_en": "Statutory time-bound citizen service guarantees and delayed-service appeals",
+      "domain_kn": "ಕಾಲಮಿತಿಯ ನಾಗರಿಕ ಸೇವಾ ಖಾತರಿ ಮತ್ತು ವಿಳಂಬಿತ ಸೇವಾ ಮೇಲ್ಮನವಿಗಳು",
+      "helpline": "1902",
+      "portal_url": "https://sakala.kar.nic.in"
+    },
+    {
+      "agency_code": "BSWML",
+      "org_code": "BSWML",
+      "org_type": "parastatal_agency",
+      "name_en": "Bengaluru Solid Waste Management Limited",
+      "name_kn": "ಬೆಂಗಳೂರು ಘನತ್ಯಾಜ್ಯ ನಿರ್ವಹಣಾ ನಿಯಮಿತ",
+      "domain_en": "Solid waste and construction and demolition waste management",
+      "domain_kn": "ಘನತ್ಯಾಜ್ಯ ಮತ್ತು ನಿರ್ಮಾಣ ತ್ಯಾಜ್ಯ ನಿರ್ವಹಣೆ",
+      "portal_url": null,
+      "helpline": null,
+      "source_url": "https://bbmp.gov.in/notifications/public%20notice%20dated%2022.08.2024.pdf",
+      "source_date": "2024-08-22"
+    }
+  ]
+}

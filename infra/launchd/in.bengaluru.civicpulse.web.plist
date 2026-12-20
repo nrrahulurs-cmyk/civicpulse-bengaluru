@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS launchd LaunchAgent template for CivicHelp Citizen & Officer Web Portals
+  (served via frontend/serve.py with full CSP & security headers).
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>in.bengaluru.civicpulse.web</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__PYTHON_BIN__</string>
+        <string>__REPO_ROOT__/frontend/serve.py</string>
+        <string>127.0.0.1</string>
+        <string>5500</string>
+        <string>8001</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__REPO_ROOT__/frontend</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>__REPO_ROOT__/logs/civicpulse-web.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>__REPO_ROOT__/logs/civicpulse-web.err.log</string>
+</dict>
+</plist>

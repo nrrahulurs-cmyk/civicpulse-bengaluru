@@ -1,0 +1,495 @@
+@import "@civicpulse/design-tokens/workspace.css";
+
+.ward-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0 20px;
+  flex-wrap: wrap;
+}
+.ward-heading h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 40px);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.ward-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  max-width: 62ch;
+}
+.ward-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 370px);
+  gap: 16px;
+  align-items: start;
+}
+.ward-stage {
+  position: relative;
+  min-width: 0;
+}
+.ward-stage .cp-ward-map {
+  height: clamp(480px, 70vh, 780px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+/* Non-overlapping map overlays */
+.ward-toolbar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 64px);
+}
+.ward-toolbar button {
+  font: 600 13px var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  padding: 7px 12px;
+  min-height: 36px;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+}
+.ward-toolbar button[aria-pressed="true"] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--on-forest);
+}
+.ward-toolbar button:hover:not(:disabled):not([aria-pressed="true"]) {
+  background: var(--surface-2);
+}
+.ward-toolbar button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ward-hover-card {
+  position: absolute;
+  top: 58px;
+  left: 12px;
+  z-index: 4;
+  pointer-events: none;
+  max-width: min(290px, calc(100% - 70px));
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+}
+.ward-hover-card strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+}
+.ward-hover-card span,
+.ward-hover-card small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ward-map-notice {
+  position: absolute;
+  top: 58px;
+  left: 12px;
+  right: 54px;
+  z-index: 4;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.ward-legend {
+  position: absolute;
+  left: 12px;
+  bottom: 34px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+.ward-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.ward-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+  background: var(--green);
+}
+.ward-swatch.corp-north,
+.ward-corp-fill.corp-north {
+  background: var(--corp-north);
+}
+.ward-swatch.corp-south,
+.ward-corp-fill.corp-south {
+  background: var(--corp-south);
+}
+.ward-swatch.corp-east,
+.ward-corp-fill.corp-east {
+  background: var(--corp-east);
+}
+.ward-swatch.corp-west,
+.ward-corp-fill.corp-west {
+  background: var(--corp-west);
+}
+.ward-swatch.corp-central,
+.ward-corp-fill.corp-central {
+  background: var(--corp-central);
+}
+.ward-swatch.selected {
+  background: var(--lime);
+  border: 1px solid var(--ink);
+}
+
+/* Contextual Filter & Intelligence Panel */
+.ward-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  min-width: 0;
+  height: clamp(480px, 70vh, 780px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.ward-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ward-panel h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.ward-count-pill {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 700 12px var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.ward-corp-bars {
+  display: grid;
+  gap: 5px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.ward-corp-bar-btn {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  min-height: 30px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--ink);
+  font: 500 12.5px var(--font-body);
+  text-align: start;
+  cursor: pointer;
+}
+.ward-corp-bar-btn:hover {
+  background: var(--surface-2);
+}
+.ward-corp-bar-btn[aria-pressed="true"] {
+  background: var(--surface-2);
+  border-color: var(--green);
+}
+.ward-corp-bar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ward-corp-track {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.ward-corp-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+.ward-corp-bar-btn strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.ward-filter-grid {
+  display: grid;
+  gap: 8px;
+}
+.ward-panel label {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ward-panel :is(input, select) {
+  font: 500 13.5px var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  padding: 7px 10px;
+  min-height: 38px;
+  max-width: 100%;
+}
+
+.ward-retry-btn,
+.ward-more-btn {
+  font: 600 13px var(--font-body);
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  padding: 8px 12px;
+  min-height: 38px;
+  cursor: pointer;
+}
+.ward-retry-btn:hover,
+.ward-more-btn:hover {
+  background: var(--line);
+}
+
+.ward-result-status {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.ward-selection {
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--lime);
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
+  background: var(--surface-2);
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+}
+.ward-selection-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ward-clear-sel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ward-bbox {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.ward-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ward-results {
+  display: grid;
+  gap: 5px;
+  overflow-y: auto;
+  min-height: 112px;
+  flex: 1 0 112px;
+  padding-right: 2px;
+}
+.ward-results > button:not(.ward-more-btn) {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  text-align: start;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.ward-results > button:not(.ward-more-btn):hover:not([aria-pressed="true"]) {
+  background: var(--surface-2);
+}
+.ward-results > button[aria-pressed="true"] {
+  background: var(--lime);
+  border-color: var(--green-deep);
+  color: var(--on-lime);
+}
+.ward-num {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.ward-results > button[aria-pressed="true"] .ward-num,
+.ward-results > button[aria-pressed="true"] small {
+  color: var(--on-lime);
+}
+.ward-meta strong,
+.ward-meta small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ward-meta small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ward-corp-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+/* Collapsible GIS Agency Reference */
+.ward-assistant-box {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.ward-assistant-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 600 12.5px var(--font-body);
+  cursor: pointer;
+}
+.ward-assistant-content {
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  background: var(--paper);
+  font-size: 12px;
+}
+.ward-assistant-content p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+.ward-assistant-content ul {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 6px;
+}
+.ward-assistant-content li strong {
+  display: block;
+  color: var(--ink);
+}
+.ward-assistant-content li span {
+  color: var(--muted);
+}
+
+.ward-sources {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  padding-top: 4px;
+}
+
+/* Harmonize MapLibre controls with light & dark DESIGN.md tokens */
+.cp-ward-map .maplibregl-ctrl-group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+.cp-ward-map .maplibregl-ctrl-group button {
+  width: 38px;
+  height: 38px;
+}
+.cp-ward-map .maplibregl-ctrl-group button + button {
+  border-top-color: var(--line);
+}
+.cp-ward-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background-color: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-right: 0;
+  border-top-left-radius: 8px;
+}
+.cp-ward-map .maplibregl-ctrl.maplibregl-ctrl-attrib a {
+  color: var(--link);
+}
+:root[data-theme="dark"] .cp-ward-map .maplibregl-ctrl-icon,
+:root[data-theme="dark"] .cp-ward-map .maplibregl-ctrl-attrib-button {
+  filter: invert(0.92);
+}
+
+@media (max-width: 960px) {
+  .ward-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ward-stage .cp-ward-map {
+    height: min(56vh, 440px);
+    min-height: 290px;
+  }
+  .ward-panel {
+    height: auto;
+  }
+  .ward-results {
+    max-height: 300px;
+  }
+}

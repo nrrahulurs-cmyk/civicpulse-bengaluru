@@ -1,0 +1,155 @@
+#caseInspector:empty {
+  display: none;
+}
+.case-selected {
+  box-shadow: inset 3px 0 var(--success);
+  background: var(--surface-2);
+}
+#advancedCaseFilters {
+  flex: 0 0 auto;
+}
+#advancedCaseFilters > summary,
+#clearAdvancedCases {
+  color: var(--ink);
+  font: 600 13px var(--font-body);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  padding: 9px;
+  cursor: pointer;
+}
+#advancedCaseFilters[open] {
+  order: 1;
+  flex-basis: 100%;
+}
+#advancedCaseFilters > div {
+  padding-top: 8px;
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#advancedCaseFilters label {
+  min-width: 135px;
+  flex: 1;
+  font-size: 13px;
+  color: var(--muted);
+}
+#advancedCaseFilters select {
+  display: block;
+  margin-top: 4px;
+}
+.city .case-hero h3 {
+  font-size: 24px;
+  margin: 0;
+}
+.city .case-hero p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 4px;
+}
+.city .case-update {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.city .case-update button {
+  justify-self: start;
+}
+.has-inspector {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(440px, 1.3fr);
+  gap: 16px;
+  align-items: start;
+}
+.has-inspector > * {
+  min-width: 0;
+}
+.has-inspector .officer-table,
+.has-inspector .officer-table tbody {
+  display: table;
+  width: 100%;
+  min-width: 0;
+}
+.has-inspector .officer-table tbody {
+  display: table-row-group;
+}
+.has-inspector .officer-table thead {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+.has-inspector .officer-table tr {
+  display: table-row;
+}
+.staff .has-inspector .officer-table tr td:nth-child(n) {
+  display: table-cell;
+  width: auto;
+  padding: 10px;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+.has-inspector .officer-table td:nth-child(4)::before {
+  content: none;
+}
+.staff
+  .has-inspector
+  .officer-table
+  tr
+  :is(td, th):is(:nth-child(2), :nth-child(3), :nth-child(4)) {
+  display: none;
+}
+.has-inspector .officer-table td[colspan] {
+  display: table-cell;
+}
+.has-inspector #caseInspector {
+  position: sticky;
+  top: 74px;
+}
+.has-inspector #grievanceDetailsModal {
+  display: block;
+  position: static;
+  padding: 0;
+  inset: auto;
+  background: transparent;
+  backdrop-filter: none;
+}
+.has-inspector #grievanceDetailsModal .civic-dialog {
+  width: 100%;
+  padding: 0 18px 18px;
+  height: auto;
+  max-height: calc(100dvh - 86px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+.has-inspector #grievanceDetailsModal .civic-dialog-header {
+  margin: 0 -18px 12px;
+  padding: 6px 18px;
+}
+
+.case-update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-block: 8px;
+  font-size: 13px;
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+  border-radius: var(--radius-button);
+}
+.case-update-banner button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-button);
+  padding: 5px 8px;
+  cursor: pointer;
+}
+[data-municipal-panel="location"] .grievance-photo-card {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
